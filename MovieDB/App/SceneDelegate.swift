@@ -18,7 +18,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
         guard let windowScene = (scene as? UIWindowScene) else { return }
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = UINavigationController(rootViewController: UIViewController())
+        
+        // Show a blank root while unit tests run, so the app makes no network calls
+        let isRunningTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        window.rootViewController = isRunningTests ? UIViewController() : UINavigationController(rootViewController: UIViewController())
         window.makeKeyAndVisible()
         self.window = window
     }
