@@ -40,6 +40,6 @@ final class MovieService: MovieServiceProtocol {
         let response: VideoResponse = try await client.request(.videos(movieId: movieId))
         return response.results
             .filter { $0.site == "YouTube" && $0.type == "Trailer" }
-            .sorted { ($0.official ?? false) && !($1.official ?? false) }          // official trailers first
+            .sorted { ($0.official ?? false) && !($1.official ?? false) }
     }
 }
