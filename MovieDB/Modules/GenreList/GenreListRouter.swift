@@ -24,8 +24,7 @@ final class GenreListRouter: GenreListRouterProtocol {
     }
 
     func navigateToMovies(for genre: Genre) {
-        let placeholder = UIHostingController(rootView: Text("Movies for \(genre.name)"))
-        placeholder.title = genre.name
-        viewController?.navigationController?.pushViewController(placeholder, animated: true)
+        let movieList = MovieListRouter.createModule(genre: genre)
+        viewController?.navigationController?.pushViewController(movieList, animated: true)
     }
 }
