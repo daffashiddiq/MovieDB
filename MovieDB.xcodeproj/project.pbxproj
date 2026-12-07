@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7BE318A730C6AE3900DD00FF /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 7BE318A630C6AE2F00DD00FF /* Secrets.xcconfig */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		7BE3188930C66EFF00DD00FF /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +31,7 @@
 		7BE3187230C66EFD00DD00FF /* MovieDB.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieDB.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7BE3188830C66EFF00DD00FF /* MovieDBTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MovieDBTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7BE3189230C66EFF00DD00FF /* MovieDBUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MovieDBUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7BE318A630C6AE2F00DD00FF /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -88,6 +93,7 @@
 		7BE3186930C66EFD00DD00FF = {
 			isa = PBXGroup;
 			children = (
+				7BE318A630C6AE2F00DD00FF /* Secrets.xcconfig */,
 				7BE3187430C66EFD00DD00FF /* MovieDB */,
 				7BE3188B30C66EFF00DD00FF /* MovieDBTests */,
 				7BE3189530C66EFF00DD00FF /* MovieDBUITests */,
@@ -225,6 +231,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7BE318A730C6AE3900DD00FF /* Secrets.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -284,6 +291,7 @@
 /* Begin XCBuildConfiguration section */
 		7BE3189C30C66EFF00DD00FF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7BE318A630C6AE2F00DD00FF /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -315,6 +323,7 @@
 		};
 		7BE3189D30C66EFF00DD00FF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7BE318A630C6AE2F00DD00FF /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
