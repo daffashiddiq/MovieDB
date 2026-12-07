@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7B248F6630C75870003059B5 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 7B248F6530C75870003059B5 /* Kingfisher */; };
 		7BE318A730C6AE3900DD00FF /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 7BE318A630C6AE2F00DD00FF /* Secrets.xcconfig */; };
 		7BE318AF30C6B95600DD00FF /* Secrets.example.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 7BE318AE30C6B95600DD00FF /* Secrets.example.xcconfig */; };
 /* End PBXBuildFile section */
@@ -72,6 +73,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7B248F6630C75870003059B5 /* Kingfisher in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -134,6 +136,7 @@
 			);
 			name = MovieDB;
 			packageProductDependencies = (
+				7B248F6530C75870003059B5 /* Kingfisher */,
 			);
 			productName = MovieDB;
 			productReference = 7BE3187230C66EFD00DD00FF /* MovieDB.app */;
@@ -218,6 +221,9 @@
 			);
 			mainGroup = 7BE3186930C66EFD00DD00FF;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7B248F6430C75870003059B5 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7BE3187330C66EFD00DD00FF /* Products */;
 			projectDirPath = "";
@@ -604,6 +610,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7B248F6430C75870003059B5 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.17.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7B248F6530C75870003059B5 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7B248F6430C75870003059B5 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7BE3186A30C66EFD00DD00FF /* Project object */;
 }
