@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		7B248F6630C75870003059B5 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 7B248F6530C75870003059B5 /* Kingfisher */; };
+		7BC0DB7130C88AE30003BBE8 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 7BC0DB7030C88AE30003BBE8 /* README.md */; };
 		7BE318A730C6AE3900DD00FF /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 7BE318A630C6AE2F00DD00FF /* Secrets.xcconfig */; };
 		7BE318AF30C6B95600DD00FF /* Secrets.example.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 7BE318AE30C6B95600DD00FF /* Secrets.example.xcconfig */; };
 /* End PBXBuildFile section */
@@ -23,6 +24,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		7BC0DB7030C88AE30003BBE8 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		7BE3187230C66EFD00DD00FF /* MovieDB.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieDB.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7BE3188830C66EFF00DD00FF /* MovieDBTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MovieDBTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7BE318A630C6AE2F00DD00FF /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
@@ -77,6 +79,7 @@
 		7BE3186930C66EFD00DD00FF = {
 			isa = PBXGroup;
 			children = (
+				7BC0DB7030C88AE30003BBE8 /* README.md */,
 				7BE318A630C6AE2F00DD00FF /* Secrets.xcconfig */,
 				7BE318AE30C6B95600DD00FF /* Secrets.example.xcconfig */,
 				7BE3187430C66EFD00DD00FF /* MovieDB */,
@@ -192,6 +195,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7BE318AF30C6B95600DD00FF /* Secrets.example.xcconfig in Resources */,
+				7BC0DB7130C88AE30003BBE8 /* README.md in Resources */,
 				7BE318A730C6AE3900DD00FF /* Secrets.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
