@@ -15,6 +15,7 @@ struct ReviewRowDisplayModel: Identifiable, Equatable, Sendable {
     let rating: String?
     let date: String?
     let content: AttributedString
+    let isLong: Bool
     let originalURL: URL?
 }
 
@@ -32,6 +33,7 @@ extension ReviewRowDisplayModel {
         rating = details?.rating.map { "\(Int($0.rounded()))/10" }
         date = Self.formattedDate(review.createdAt)
         content = Self.cleanContent(review.content)
+        isLong = Self.isLong(String(content.characters))
         originalURL = review.url.flatMap(URL.init(string:))
     }
 
@@ -58,5 +60,9 @@ extension ReviewRowDisplayModel {
         let options = AttributedString.MarkdownParsingOptions(
             interpretedSyntax: .inlineOnlyPreservingWhitespace)
         return (try? AttributedString(markdown: text, options: options)) ?? AttributedString(text)
+    }
+    
+    static func isLong(_ text: String) -> Bool {
+        text.count > 250 || text.split(separator: "\n").count > ReviewCard.collapsedLineLimit
     }
 }

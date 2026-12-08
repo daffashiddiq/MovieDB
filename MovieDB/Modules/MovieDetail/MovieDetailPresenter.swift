@@ -34,6 +34,7 @@ final class MovieDetailPresenter {
     private(set) var detailStatus: SectionStatus = .idle
     private(set) var isNotFound = false
     private(set) var trailer: TrailerState = .idle
+    private(set) var expandedReviewIDs: Set<String> = []
 
     var reviews: ViewState<[ReviewRowDisplayModel]> { reviewsPaginator.state }
     var reviewsFooter: FooterState { reviewsPaginator.footer }
@@ -109,6 +110,18 @@ final class MovieDetailPresenter {
     func didTapReadOriginal(_ review: ReviewRowDisplayModel) {
         guard let url = review.originalURL else { return }
         router.openExternally(url)
+    }
+    
+    func isExpanded(_ review: ReviewRowDisplayModel) -> Bool {
+        expandedReviewIDs.contains(review.id)
+    }
+
+    func didToggleReview(_ review: ReviewRowDisplayModel) {
+        if expandedReviewIDs.contains(review.id) {
+            expandedReviewIDs.remove(review.id)
+        } else {
+            expandedReviewIDs.insert(review.id)
+        }
     }
 
     // MARK: - Loading

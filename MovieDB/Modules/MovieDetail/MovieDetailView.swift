@@ -87,6 +87,12 @@ struct MovieDetailView: View {
             ForEach(reviews) { review in
                 ReviewCard(
                     review: review,
+                    isExpanded: presenter.isExpanded(review),
+                    onToggleExpand: {
+                        withAnimation(.easeInOut(duration: 0.25)) {
+                            presenter.didToggleReview(review)
+                        }
+                    },
                     onReadOriginal: review.originalURL == nil ? nil : { presenter.didTapReadOriginal(review) }
                 )
                 .onAppear {

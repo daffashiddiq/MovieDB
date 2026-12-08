@@ -9,8 +9,11 @@ import Kingfisher
 import SwiftUI
 
 struct ReviewCard: View {
+    static let collapsedLineLimit = 6
+
     let review: ReviewRowDisplayModel
-    var lineLimit: Int?
+    var isExpanded = false
+    var onToggleExpand: (() -> Void)?
     var onReadOriginal: (() -> Void)?
 
     var body: some View {
@@ -41,12 +44,19 @@ struct ReviewCard: View {
 
             Text(review.content)
                 .font(.callout)
-                .lineLimit(lineLimit)
-            
-            if let onReadOriginal {
-                Button("Read on TMDB", action: onReadOriginal)
-                    .font(.caption.weight(.semibold))
+                .lineLimit(isExpanded ? nil : Self.collapsedLineLimit)
+
+            HStack {
+                if review.isLong, let onToggleExpand {
+                    Button(isExpanded ? "Show less" : "Show more", action: onToggleExpand)
+                }
+                Spacer()
+                if let onReadOriginal {
+                    Button("Read on TMDB", action: onReadOriginal)
+                        .foregroundStyle(.secondary)
+                }
             }
+            .font(.caption.weight(.semibold))
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
