@@ -23,16 +23,7 @@ final class MovieDetailRouter: MovieDetailRouterProtocol {
         return host
     }
 
-    func presentTrailer(_ trailers: [Video], movieTitle: String) {
-        // Temporary until the Trailer module exists: open the first trailer on YouTube.
-        guard let url = trailers.first?.youtubeWatchURL else { return }
+    func openExternally(_ url: URL) {
         UIApplication.shared.open(url)
-    }
-
-    func navigateToReviews(movieId: Int, movieTitle: String) {
-        // Temporary placeholder until the ReviewList module exists.
-        let placeholder = UIHostingController(rootView: Text("Reviews for \(movieTitle)"))
-        placeholder.title = "Reviews"
-        viewController?.navigationController?.pushViewController(placeholder, animated: true)
     }
 }

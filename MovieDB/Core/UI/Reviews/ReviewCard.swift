@@ -11,6 +11,7 @@ import SwiftUI
 struct ReviewCard: View {
     let review: ReviewRowDisplayModel
     var lineLimit: Int?
+    var onReadOriginal: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -41,6 +42,11 @@ struct ReviewCard: View {
             Text(review.content)
                 .font(.callout)
                 .lineLimit(lineLimit)
+            
+            if let onReadOriginal {
+                Button("Read on TMDB", action: onReadOriginal)
+                    .font(.caption.weight(.semibold))
+            }
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)

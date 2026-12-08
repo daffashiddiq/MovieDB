@@ -22,7 +22,7 @@ final class MovieDetailInteractor: MovieDetailInteractorProtocol {
         try await service.trailers(movieId: movieId)
     }
 
-    func fetchReviewPreview(movieId: Int) async throws -> PagedResponse<Review> {
-        try await service.reviews(movieId: movieId, page: 1)
+    func fetchReviews(movieId: Int, page: Int) async throws -> PagedResponse<Review> {
+        try await service.reviews(movieId: movieId, page: page)
     }
 }

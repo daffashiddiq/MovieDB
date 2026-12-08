@@ -18,7 +18,17 @@ struct MovieDetailView: View {
                                        systemImage: "film.stack",
                                        description: Text("This movie may have been removed."))
             } else {
-                content
+                VStack(spacing: 0) {
+                    TrailerHeader(
+                        backdropURL: presenter.header.backdropURL,
+                        state: presenter.trailer,
+                        onReady: { presenter.playerDidBecomeReady() },
+                        onError: { code in presenter.playerDidFail(code: code) },
+                        onWatchOnYouTube: { presenter.didTapWatchOnYouTube() },
+                        onRetry: { Task { await presenter.didTapRetryTrailer() } }
+                    )
+                    content
+                }
             }
         }
         .task { await presenter.onAppear() }
@@ -26,104 +36,191 @@ struct MovieDetailView: View {
 
     private var content: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                DetailHeader(model: presenter.header)
+            LazyVStack(alignment: .leading, spacing: 20) {
+                MovieInfo(model: presenter.header)
 
-                VStack(alignment: .leading, spacing: 20) {
-                    if case .failed(let message) = presenter.detailStatus {
-                        InlineErrorBanner(message: message) {
-                            Task { await presenter.didTapRetryDetail() }
-                        }
+                if case .failed(let message) = presenter.detailStatus {
+                    InlineErrorBanner(message: message) {
+                        Task { await presenter.didTapRetryDetail() }
                     }
-
-                    if !presenter.header.genres.isEmpty {
-                        GenreChips(genres: presenter.header.genres)
-                    }
-
-                    if let tagline = presenter.header.tagline {
-                        Text(tagline)
-                            .font(.callout.italic())
-                            .foregroundStyle(.secondary)
-                    }
-
-                    Text(presenter.header.overview)
-
-                    TrailerButton(state: presenter.trailer,
-                                  onPlay: presenter.didTapWatchTrailer,
-                                  onRetry: { Task { await presenter.didTapRetryTrailers() } })
-
-                    ReviewsPreview(state: presenter.reviews,
-                                   onSeeAll: presenter.didTapSeeAllReviews,
-                                   onRetry: { Task { await presenter.didTapRetryReviews() } })
                 }
-                .padding(.horizontal)
+
+                if !presenter.header.genres.isEmpty {
+                    GenreChips(genres: presenter.header.genres)
+                }
+
+                if let tagline = presenter.header.tagline {
+                    Text(tagline)
+                        .font(.callout.italic())
+                        .foregroundStyle(.secondary)
+                }
+
+                Text(presenter.header.overview)
+
+                Text("Reviews")
+                    .font(.title3.bold())
+                    .padding(.top, 8)
+
+                reviews
             }
-            .padding(.bottom, 24)
+            .padding()
+        }
+    }
+
+    @ViewBuilder
+    private var reviews: some View {
+        switch presenter.reviews {
+        case .idle, .loading:
+            ProgressView()
+                .frame(maxWidth: .infinity)
+
+        case .empty:
+            Text("No reviews yet.")
+                .foregroundStyle(.secondary)
+
+        case .error(let message):
+            InlineErrorBanner(message: message) {
+                Task { await presenter.didTapRetryReviews() }
+            }
+
+        case .loaded(let reviews):
+            ForEach(reviews) { review in
+                ReviewCard(
+                    review: review,
+                    onReadOriginal: review.originalURL == nil ? nil : { presenter.didTapReadOriginal(review) }
+                )
+                .onAppear {
+                    Task { await presenter.didShowReview(review) }
+                }
+            }
+
+            FooterView(state: presenter.reviewsFooter, endText: "That's all the reviews") {
+                Task { await presenter.didTapRetryReviews() }
+            }
         }
     }
 }
 
-// MARK: - Header
+// MARK: - Trailer header
 
-private struct DetailHeader: View {
-    let model: MovieDetailDisplayModel
+private struct TrailerHeader: View {
+    let backdropURL: URL?
+    let state: TrailerState
+    let onReady: () -> Void
+    let onError: (Int) -> Void
+    let onWatchOnYouTube: () -> Void
+    let onRetry: () -> Void
 
     var body: some View {
-        Color.clear
+        Color.black
             .aspectRatio(16 / 9, contentMode: .fit)
-            .overlay {
-                if let url = model.backdropURL {
-                    KFImage(url)
-                        .placeholder { PosterPlaceholder() }
-                        .resizable()
-                        .scaledToFill()
-                } else {
-                    PosterPlaceholder()
-                }
-            }
-            .overlay {
-                LinearGradient(colors: [.clear, .black.opacity(0.85)],
-                               startPoint: .center, endPoint: .bottom)
-            }
-            .overlay(alignment: .bottomLeading) {
-                HStack(alignment: .bottom, spacing: 12) {
-                    poster
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(model.title)
-                            .font(.title2.bold())
-                            .lineLimit(3)
-                        Text(model.metaLine)
-                            .font(.subheadline)
-                            .opacity(0.85)
-                        if let rating = model.rating {
-                            Text(rating)
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.yellow)
-                        }
-                    }
-                    .foregroundStyle(.white)
-                }
-                .padding()
-            }
+            .overlay { backdrop }
+            .overlay { player }
+            .overlay { status }
             .clipped()
     }
 
-    private var poster: some View {
-        Color.clear
-            .frame(width: 90)
-            .aspectRatio(2 / 3, contentMode: .fit)
-            .overlay {
-                if let url = model.posterURL {
-                    KFImage(url)
-                        .placeholder { PosterPlaceholder() }
-                        .resizable()
-                        .scaledToFill()
-                } else {
-                    PosterPlaceholder()
+    private var isPlaying: Bool {
+        if case .playing = state { return true }
+        return false
+    }
+
+    @ViewBuilder
+    private var backdrop: some View {
+        if let backdropURL {
+            KFImage(backdropURL)
+                .placeholder { PosterPlaceholder() }
+                .resizable()
+                .scaledToFill()
+        } else {
+            PosterPlaceholder()
+        }
+    }
+
+    /// One branch for both states, so the web view keeps its identity
+    /// (and keeps playing) when the state moves from loading to playing.
+    @ViewBuilder
+    private var player: some View {
+        switch state {
+        case .loadingPlayer(let video), .playing(let video):
+            YouTubePlayerView(videoKey: video.key, onReady: onReady, onError: onError)
+                .opacity(isPlaying ? 1 : 0)
+                .animation(.easeIn(duration: 0.3), value: isPlaying)
+        default:
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder
+    private var status: some View {
+        switch state {
+        case .idle, .checking, .loadingPlayer:
+            ProgressView()
+                .tint(.white)
+
+        case .playing:
+            EmptyView()
+
+        case .unavailable:
+            Label("No trailer available", systemImage: "play.slash")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(.black.opacity(0.6), in: Capsule())
+
+        case .blocked:
+            Button(action: onWatchOnYouTube) {
+                Label("Watch on YouTube", systemImage: "play.rectangle.fill")
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.red)
+
+        case .failed:
+            Button(action: onRetry) {
+                Label("Retry trailer", systemImage: "arrow.clockwise")
+            }
+            .buttonStyle(.borderedProminent)
+        }
+    }
+}
+
+// MARK: - Movie info
+
+private struct MovieInfo: View {
+    let model: MovieDetailDisplayModel
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            Color.clear
+                .frame(width: 100)
+                .aspectRatio(2 / 3, contentMode: .fit)
+                .overlay {
+                    if let url = model.posterURL {
+                        KFImage(url)
+                            .placeholder { PosterPlaceholder() }
+                            .resizable()
+                            .scaledToFill()
+                    } else {
+                        PosterPlaceholder()
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text(model.title)
+                    .font(.title2.bold())
+                Text(model.metaLine)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                if let rating = model.rating {
+                    Text(rating)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.orange)
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 8))
-            .shadow(radius: 6)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -141,91 +238,6 @@ private struct GenreChips: View {
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
                         .background(.quaternary, in: Capsule())
-                }
-            }
-        }
-    }
-}
-
-// MARK: - Trailer
-
-private struct TrailerButton: View {
-    let state: TrailerAvailability
-    let onPlay: () -> Void
-    let onRetry: () -> Void
-
-    var body: some View {
-        Group {
-            switch state {
-            case .idle, .checking:
-                Button {} label: {
-                    HStack(spacing: 8) {
-                        ProgressView()
-                        Text("Checking for trailer…")
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .disabled(true)
-
-            case .available:
-                Button(action: onPlay) {
-                    Label("Watch Trailer", systemImage: "play.fill")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-
-            case .unavailable:
-                Button {} label: {
-                    Label("Trailer unavailable", systemImage: "play.slash")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .disabled(true)
-
-            case .failed:
-                Button(action: onRetry) {
-                    Label("Couldn't check for trailers. Retry", systemImage: "arrow.clockwise")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-            }
-        }
-        .controlSize(.large)
-    }
-}
-
-// MARK: - Reviews
-
-private struct ReviewsPreview: View {
-    let state: ViewState<ReviewPreviewSection>
-    let onSeeAll: () -> Void
-    let onRetry: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("Reviews")
-                    .font(.title3.bold())
-                Spacer()
-                if case .loaded(let section) = state {
-                    Button("See all (\(section.totalCount))", action: onSeeAll)
-                        .font(.subheadline.weight(.semibold))
-                }
-            }
-
-            switch state {
-            case .idle, .loading:
-                ProgressView()
-                    .frame(maxWidth: .infinity)
-            case .empty:
-                Text("No reviews yet.")
-                    .foregroundStyle(.secondary)
-            case .error(let message):
-                InlineErrorBanner(message: message, onRetry: onRetry)
-            case .loaded(let section):
-                ForEach(section.rows) { review in
-                    ReviewCard(review: review, lineLimit: 4)
                 }
             }
         }

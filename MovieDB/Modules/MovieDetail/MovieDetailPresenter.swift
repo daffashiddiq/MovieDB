@@ -8,6 +8,7 @@
 import Foundation
 import Observation
 
+/// Loading state of the movie detail section.
 enum SectionStatus: Equatable {
     case idle
     case loading
@@ -15,11 +16,14 @@ enum SectionStatus: Equatable {
     case failed(String)
 }
 
-enum TrailerAvailability: Equatable {
+/// Everything the trailer header can show.
+enum TrailerState: Equatable {
     case idle
     case checking
-    case available
+    case loadingPlayer(Video)
+    case playing(Video)
     case unavailable
+    case blocked(Video)
     case failed
 }
 
@@ -29,47 +33,85 @@ final class MovieDetailPresenter {
     private(set) var header: MovieDetailDisplayModel
     private(set) var detailStatus: SectionStatus = .idle
     private(set) var isNotFound = false
-    private(set) var trailer: TrailerAvailability = .idle
-    private(set) var reviews: ViewState<ReviewPreviewSection> = .idle
+    private(set) var trailer: TrailerState = .idle
+
+    var reviews: ViewState<[ReviewRowDisplayModel]> { reviewsPaginator.state }
+    var reviewsFooter: FooterState { reviewsPaginator.footer }
 
     private let movieId: Int
     private let interactor: MovieDetailInteractorProtocol
     private let router: MovieDetailRouterProtocol
-    private let reviewPreviewLimit = 3
-    @ObservationIgnored private var trailers: [Video] = []
+    private let reviewsPaginator: Paginator<ReviewRowDisplayModel>
 
     init(movie: Movie, interactor: MovieDetailInteractorProtocol, router: MovieDetailRouterProtocol) {
-        self.movieId = movie.id
+        let movieId = movie.id
+        self.movieId = movieId
         self.header = MovieDetailDisplayModel(movie)
         self.interactor = interactor
         self.router = router
+        self.reviewsPaginator = Paginator { [interactor] page in
+            try await interactor.fetchReviews(movieId: movieId, page: page)
+                .map(ReviewRowDisplayModel.init)
+        }
     }
 
     // MARK: - Lifecycle
 
+    /// Loads the three sections in parallel. Each updates as soon as its own request finishes.
     func onAppear() async {
         async let detail: Void = loadDetailIfNeeded()
-        async let trailers: Void = loadTrailersIfNeeded()
-        async let reviews: Void = loadReviewsIfNeeded()
-        _ = await (detail, trailers, reviews)
+        async let trailer: Void = loadTrailerIfNeeded()
+        async let reviews: Void = reviewsPaginator.loadFirstPageIfNeeded()
+        _ = await (detail, trailer, reviews)
     }
 
-    // MARK: - User events
+    // MARK: - Trailer events
 
-    func didTapWatchTrailer() {
-        guard trailer == .available else { return }
-        router.presentTrailer(trailers, movieTitle: header.title)
+    func playerDidBecomeReady() {
+        guard case .loadingPlayer(let video) = trailer else { return }
+        trailer = .playing(video)
     }
 
-    func didTapSeeAllReviews() {
-        router.navigateToReviews(movieId: movieId, movieTitle: header.title)
+    func playerDidFail(code: Int) {
+        switch trailer {
+        case .loadingPlayer(let video), .playing(let video):
+            trailer = .blocked(video)
+        default:
+            break
+        }
     }
 
-    func didTapRetryDetail() async { await loadDetail() }
-    func didTapRetryTrailers() async { await loadTrailers() }
-    func didTapRetryReviews() async { await loadReviews() }
+    func didTapWatchOnYouTube() {
+        guard case .blocked(let video) = trailer, let url = video.youtubeWatchURL else { return }
+        router.openExternally(url)
+    }
 
-    // MARK: - Detail
+    func didTapRetryTrailer() async {
+        await loadTrailer()
+    }
+
+    // MARK: - Detail events
+
+    func didTapRetryDetail() async {
+        await loadDetail()
+    }
+
+    // MARK: - Review events
+
+    func didShowReview(_ review: ReviewRowDisplayModel) async {
+        await reviewsPaginator.itemDidAppear(review)
+    }
+
+    func didTapRetryReviews() async {
+        await reviewsPaginator.retry()
+    }
+
+    func didTapReadOriginal(_ review: ReviewRowDisplayModel) {
+        guard let url = review.originalURL else { return }
+        router.openExternally(url)
+    }
+
+    // MARK: - Loading
 
     private func loadDetailIfNeeded() async {
         guard detailStatus == .idle else { return }
@@ -96,41 +138,18 @@ final class MovieDetailPresenter {
         }
     }
 
-    // MARK: - Trailers
-
-    private func loadTrailersIfNeeded() async {
+    private func loadTrailerIfNeeded() async {
         guard trailer == .idle else { return }
-        await loadTrailers()
+        await loadTrailer()
     }
 
-    private func loadTrailers() async {
+    private func loadTrailer() async {
         trailer = .checking
         do {
-            trailers = try await interactor.fetchTrailers(movieId: movieId)
-            trailer = trailers.isEmpty ? .unavailable : .available
+            let trailers = try await interactor.fetchTrailers(movieId: movieId)
+            trailer = trailers.first.map(TrailerState.loadingPlayer) ?? .unavailable
         } catch {
             trailer = APIError.from(error) == .cancelled ? .idle : .failed
-        }
-    }
-
-    // MARK: - Reviews
-
-    private func loadReviewsIfNeeded() async {
-        guard case .idle = reviews else { return }
-        await loadReviews()
-    }
-
-    private func loadReviews() async {
-        reviews = .loading
-        do {
-            let page = try await interactor.fetchReviewPreview(movieId: movieId)
-            let rows = page.results.prefix(reviewPreviewLimit).map(ReviewRowDisplayModel.init)
-            reviews = rows.isEmpty
-                ? .empty
-                : .loaded(ReviewPreviewSection(rows: Array(rows), totalCount: page.totalResults))
-        } catch {
-            let apiError = APIError.from(error)
-            reviews = apiError == .cancelled ? .idle : .error(apiError.userMessage)
         }
     }
 }

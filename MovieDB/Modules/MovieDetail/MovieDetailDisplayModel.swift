@@ -67,8 +67,3 @@ extension MovieDetailDisplayModel {
         return "★ \(String(format: "%.1f", average)) (\(count.formatted()))"
     }
 }
-
-struct ReviewPreviewSection: Equatable {
-    let rows: [ReviewRowDisplayModel]
-    let totalCount: Int
-}
