@@ -9,7 +9,7 @@ import Kingfisher
 import SwiftUI
 
 struct ReviewCard: View {
-    static let collapsedLineLimit = 6
+    nonisolated static let collapsedLineLimit = 6
 
     let review: ReviewRowDisplayModel
     var isExpanded = false

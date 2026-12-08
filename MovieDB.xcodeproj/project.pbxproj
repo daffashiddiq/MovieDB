@@ -20,19 +20,11 @@
 			remoteGlobalIDString = 7BE3187130C66EFD00DD00FF;
 			remoteInfo = MovieDB;
 		};
-		7BE3189330C66EFF00DD00FF /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 7BE3186A30C66EFD00DD00FF /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7BE3187130C66EFD00DD00FF;
-			remoteInfo = MovieDB;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		7BE3187230C66EFD00DD00FF /* MovieDB.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieDB.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7BE3188830C66EFF00DD00FF /* MovieDBTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MovieDBTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		7BE3189230C66EFF00DD00FF /* MovieDBUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MovieDBUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7BE318A630C6AE2F00DD00FF /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 		7BE318AE30C6B95600DD00FF /* Secrets.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.example.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -61,11 +53,6 @@
 			path = MovieDBTests;
 			sourceTree = "<group>";
 		};
-		7BE3189530C66EFF00DD00FF /* MovieDBUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MovieDBUITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -84,13 +71,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7BE3188F30C66EFF00DD00FF /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -101,7 +81,6 @@
 				7BE318AE30C6B95600DD00FF /* Secrets.example.xcconfig */,
 				7BE3187430C66EFD00DD00FF /* MovieDB */,
 				7BE3188B30C66EFF00DD00FF /* MovieDBTests */,
-				7BE3189530C66EFF00DD00FF /* MovieDBUITests */,
 				7BE3187330C66EFD00DD00FF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -111,7 +90,6 @@
 			children = (
 				7BE3187230C66EFD00DD00FF /* MovieDB.app */,
 				7BE3188830C66EFF00DD00FF /* MovieDBTests.xctest */,
-				7BE3189230C66EFF00DD00FF /* MovieDBUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -165,29 +143,6 @@
 			productReference = 7BE3188830C66EFF00DD00FF /* MovieDBTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		7BE3189130C66EFF00DD00FF /* MovieDBUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 7BE318A330C66EFF00DD00FF /* Build configuration list for PBXNativeTarget "MovieDBUITests" */;
-			buildPhases = (
-				7BE3188E30C66EFF00DD00FF /* Sources */,
-				7BE3188F30C66EFF00DD00FF /* Frameworks */,
-				7BE3189030C66EFF00DD00FF /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				7BE3189430C66EFF00DD00FF /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				7BE3189530C66EFF00DD00FF /* MovieDBUITests */,
-			);
-			name = MovieDBUITests;
-			packageProductDependencies = (
-			);
-			productName = MovieDBUITests;
-			productReference = 7BE3189230C66EFF00DD00FF /* MovieDBUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -204,10 +159,6 @@
 					7BE3188730C66EFF00DD00FF = {
 						CreatedOnToolsVersion = 26.3;
 						LastSwiftMigration = 2630;
-						TestTargetID = 7BE3187130C66EFD00DD00FF;
-					};
-					7BE3189130C66EFF00DD00FF = {
-						CreatedOnToolsVersion = 26.3;
 						TestTargetID = 7BE3187130C66EFD00DD00FF;
 					};
 				};
@@ -231,7 +182,6 @@
 			targets = (
 				7BE3187130C66EFD00DD00FF /* MovieDB */,
 				7BE3188730C66EFF00DD00FF /* MovieDBTests */,
-				7BE3189130C66EFF00DD00FF /* MovieDBUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -247,13 +197,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		7BE3188630C66EFF00DD00FF /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		7BE3189030C66EFF00DD00FF /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -277,13 +220,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7BE3188E30C66EFF00DD00FF /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -291,11 +227,6 @@
 			isa = PBXTargetDependency;
 			target = 7BE3187130C66EFD00DD00FF /* MovieDB */;
 			targetProxy = 7BE3188930C66EFF00DD00FF /* PBXContainerItemProxy */;
-		};
-		7BE3189430C66EFF00DD00FF /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 7BE3187130C66EFD00DD00FF /* MovieDB */;
-			targetProxy = 7BE3189330C66EFF00DD00FF /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -538,46 +469,6 @@
 			};
 			name = Release;
 		};
-		7BE318A430C66EFF00DD00FF /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.daffa.MovieDBUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = MovieDB;
-			};
-			name = Debug;
-		};
-		7BE318A530C66EFF00DD00FF /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.daffa.MovieDBUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = MovieDB;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -604,15 +495,6 @@
 			buildConfigurations = (
 				7BE318A130C66EFF00DD00FF /* Debug */,
 				7BE318A230C66EFF00DD00FF /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		7BE318A330C66EFF00DD00FF /* Build configuration list for PBXNativeTarget "MovieDBUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				7BE318A430C66EFF00DD00FF /* Debug */,
-				7BE318A530C66EFF00DD00FF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
