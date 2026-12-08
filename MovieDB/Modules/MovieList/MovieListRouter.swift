@@ -24,9 +24,7 @@ final class MovieListRouter: MovieListRouterProtocol {
     }
 
     func navigateToDetail(for movie: Movie) {
-        // Temporary placeholder until the MovieDetail module exists.
-        let placeholder = UIHostingController(rootView: Text(movie.overview ?? movie.title).padding())
-        placeholder.title = movie.title
-        viewController?.navigationController?.pushViewController(placeholder, animated: true)
+        let detail = MovieDetailRouter.createModule(movie: movie)
+        viewController?.navigationController?.pushViewController(detail, animated: true)
     }
 }

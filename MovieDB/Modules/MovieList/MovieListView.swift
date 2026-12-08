@@ -112,15 +112,3 @@ private struct MovieCell: View {
             .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }
-
-private struct PosterPlaceholder: View {
-    var body: some View {
-        Rectangle()
-            .fill(.quaternary)
-            .overlay {
-                Image(systemName: "film")
-                    .font(.title)
-                    .foregroundStyle(.secondary)
-            }
-    }
-}
